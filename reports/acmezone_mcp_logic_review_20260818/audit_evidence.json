@@ -1,0 +1,30 @@
+{
+  "generated_at": "2026-08-18T00:00:00+08:00",
+  "review_mode": "read_only",
+  "source_profile": "source_profile.json",
+  "code_evidence": [
+    {"path": "core/parsers.py", "lines": "37-57", "finding": "normalize_sales converts blank cells to 0 while malformed non-empty cells become unknown"},
+    {"path": "tools/sales.py", "lines": "795-845", "finding": "trend ranking aggregates normalize_sales results, so blank cells participate as valid zeros"},
+    {"path": "tools/system.py", "lines": "85-124", "finding": "available status exposes file age but applies no staleness threshold or decision gate"},
+    {"path": "tools/system.py", "lines": "229-372", "finding": "quality checks remain per-source and do not reconcile cross-source entity coverage"},
+    {"path": "tools/overview.py", "lines": "258-327", "finding": "overview aggregates each source independently and reports only whole-source gaps"},
+    {"path": "tools/forecast.py", "lines": "157-168", "finding": "forecast boundary uses the current business month rather than a versioned forecast cutoff"},
+    {"path": "core/server.py", "lines": "15-34", "finding": "tool registration declares read-only semantics but carries no application-level role or field policy context"},
+    {"path": "docs/员工使用指南.md", "lines": "90-100", "finding": "employees are instructed to manually specify grain, freshness, missingness, and separation of facts from advice"}
+  ],
+  "verified_data_evidence": [
+    {"finding": "historical sales blanks", "value": "17,357 / 27,775 cells", "rate": 0.6249144914},
+    {"finding": "forecast blanks", "value": "1,377 / 3,030 cells", "rate": 0.4544554455},
+    {"finding": "current child ASINs missing inventory", "value": "95 / 358", "rate": 0.2653631285},
+    {"finding": "current parent ASINs missing finance", "value": "24 / 107", "rate": 0.2242990654},
+    {"finding": "parents with partial current-vs-inventory child mismatch", "value": 19},
+    {"finding": "history-only child ASINs", "value": 166},
+    {"finding": "current child ASINs without history/forecast", "value": 19}
+  ],
+  "test_result": {
+    "passed": 33,
+    "failed": 1,
+    "failed_test": "DocumentationConsistencyTests.test_user_documentation_matches_registered_tools",
+    "failure_summary": "The checker assumes Tool names are in the first table column, so it misreads operators in TOOL_REFERENCE and misses Tool names in the manual's second column."
+  }
+}

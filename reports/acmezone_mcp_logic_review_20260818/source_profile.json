@@ -1,0 +1,50 @@
+{
+  "generated_at": "2026-08-18T00:00:00+08:00",
+  "mode": "read_only_review",
+  "sources": [
+    {"path": "/storage/sales_data.xlsx", "sheet": "data", "modified_at": "2026-08-14 15:58:43"},
+    {"path": "/storage/sales.xlsx", "sheet": "Sheet1", "modified_at": "2026-08-15 18:22:19"},
+    {"path": "/storage/inventory.xlsx", "sheet": "Sheet1", "modified_at": "2026-08-15 18:22:16"},
+    {"path": "/storage/inventory_value.xlsx", "sheet": "库存情况", "modified_at": "2026-08-15 15:15:52"},
+    {"path": "/finance/finance_profit.db", "tables": ["finance_reports", "finance_report_rows"], "modified_at": "2026-08-11 12:04:45"}
+  ],
+  "entity_counts": {
+    "sales_history": {"rows": 505, "parent_asins": 151, "child_asins": 505, "month_start": "2022-01", "month_end": "2027-01"},
+    "current_sales": {"rows": 358, "parent_asins": 107, "child_asins": 358, "mskus": 358},
+    "inventory": {"rows": 279, "parent_asins": 71, "child_asins": 279, "mskus": 277},
+    "inventory_value": {"rows": 279, "parent_asins": 71, "child_asins": 279, "mskus": 277, "missing_msku_rows": 2},
+    "finance": {"reports": 19, "parent_asins": 109, "month_start": "2025-01", "month_end": "2026-07"}
+  },
+  "coverage_metrics": [
+    {"comparison": "历史/预测覆盖当前子 ASIN", "matched_entities": 339, "total_entities": 358, "missing_entities": 19, "coverage_rate": 0.9469273743, "grain": "子 ASIN"},
+    {"comparison": "财务覆盖当前父 ASIN", "matched_entities": 83, "total_entities": 107, "missing_entities": 24, "coverage_rate": 0.7757009346, "grain": "父 ASIN"},
+    {"comparison": "库存覆盖当前子 ASIN", "matched_entities": 263, "total_entities": 358, "missing_entities": 95, "coverage_rate": 0.7346368715, "grain": "子 ASIN"},
+    {"comparison": "库存覆盖当前父 ASIN", "matched_entities": 61, "total_entities": 107, "missing_entities": 46, "coverage_rate": 0.5700934579, "grain": "父 ASIN"}
+  ],
+  "cross_source_findings": {
+    "parents_with_partial_current_inventory_child_mismatch": 19,
+    "parents_with_partial_current_history_child_mismatch": 26,
+    "history_only_children": 166,
+    "current_children_without_history_forecast": 19,
+    "historical_only_children_under_current_parents": 64,
+    "historical_only_children_with_positive_forecast_under_current_parents": 6,
+    "affected_current_parents": 3,
+    "future_units_from_those_children": 609
+  },
+  "sales_history_missingness": {
+    "actual_month_columns": 55,
+    "actual_blank_cells": 17357,
+    "actual_total_cells": 27775,
+    "actual_blank_rate": 0.6249144914,
+    "forecast_month_columns": 6,
+    "forecast_blank_cells": 1377,
+    "forecast_total_cells": 3030,
+    "forecast_blank_rate": 0.4544554455
+  },
+  "calculation_notes": [
+    "ASIN values were trimmed and uppercased before set matching.",
+    "Coverage rate equals matched current-sales entities divided by the current-sales entity count at the same grain.",
+    "Blank cells were counted as missing for profiling; their business meaning still requires owner confirmation.",
+    "No source file or database was modified."
+  ]
+}

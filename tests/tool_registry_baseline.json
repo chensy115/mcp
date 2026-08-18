@@ -1,0 +1,27 @@
+{
+  "created_at": "2026-08-17",
+  "source_sha256": "2fabc0f9ea51fb9a7a04a99a8cf0e38e7221d48e6edecaa86321589639a39ed7",
+  "tool_count": 19,
+  "tool_names": [
+    "compare_product_overviews",
+    "filter_products",
+    "get_current_sales",
+    "get_data_quality_report",
+    "get_data_source_status",
+    "get_finance_history",
+    "get_finance_ranking",
+    "get_inventory",
+    "get_inventory_ranking",
+    "get_inventory_value",
+    "get_parent_children",
+    "get_product_batch",
+    "get_product_catalog_summary",
+    "get_product_overview",
+    "get_replenishment_forecast",
+    "get_sales_history",
+    "get_sales_ranking",
+    "get_sales_trend_ranking",
+    "search_product"
+  ],
+  "tool_surface_sha256": "2255e822f18f7d8c82603a640fafa193f4fba6d427a9306cf478896963f92420"
+}

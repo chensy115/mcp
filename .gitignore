@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.idea/
+
+# Local recovery copies are intentionally kept outside version control.
+backups/
